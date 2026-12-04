@@ -34,4 +34,62 @@ button:active{transform:scale(.97)}.hint{font:12px Arial,sans-serif;color:#c9b2a
 </main><script>
 const btn=document.getElementById('openBtn'),wrap=document.getElementById('doorWrap'),inside=document.getElementById('inside'),hint=document.getElementById('hint');
 btn.addEventListener('click',()=>{const opened=wrap.classList.toggle('open');inside.classList.toggle('show',opened);btn.textContent=opened?'Refermer la porte':'Ouvrir notre histoire';hint.textContent=opened?'La suite de notre histoire se trouve à l’intérieur.':'Appuie sur le bouton pour découvrir la suite';});
-</script></body></html>
+</script></body>
+<style>
+.visiteurs-musee {
+  position: fixed;
+  bottom: 12px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.visiteur {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: visite 3s ease-in-out infinite alternate;
+}
+
+.visiteur:nth-child(2) {
+  animation-delay: 1.5s;
+}
+
+.visiteur img {
+  width: 65px;
+  height: 65px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid white;
+}
+
+.nom {
+  background: white;
+  color: #333;
+  padding: 3px 12px;
+  border-radius: 15px;
+  font-size: 12px;
+}
+
+@keyframes visite {
+  from { transform: translateX(-12px); }
+  to { transform: translateX(12px); }
+}
+</style>
+
+<div class="visiteurs-musee">
+  <div class="visiteur">
+    <img src="IMG-20261110-WA0001(1).jpg" alt="Patrice">
+    <span class="nom">Patrice</span>
+  </div>
+
+  <div class="visiteur">
+    <img src="IMG-20251106-WA0035.jpg" alt="Mado">
+    <span class="nom">Mado</span>
+  </div>
+</div>
+</html>
