@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#160f18"><title>Mado & Patrice — Notre histoire</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Georgia,'Times New Roman',serif;color:#fff}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% 35%,#49313b 0,#211820 48%,#100d13 100%);display:grid;place-items:center;overflow-x:hidden}
+.scene{width:min(100%,560px);min-height:100vh;padding:34px 22px 28px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative}
+.stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#f8dca8 1px,transparent 1.5px),radial-gradient(#fff 1px,transparent 1.5px);background-size:73px 83px,113px 127px;background-position:12px 20px,43px 67px;opacity:.28}
+.kicker{font:11px Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#e7c6b5;margin-bottom:16px}
+h1{font-size:clamp(38px,10vw,58px);font-weight:400;line-height:1.05;margin:0;color:#f8e8d8;text-shadow:0 3px 22px #0008}
+.subtitle{font-size:16px;color:#e4c9c5;font-style:italic;margin:13px 0 30px}
+.door-wrap{width:min(76vw,300px);height:min(95vw,390px);max-height:390px;position:relative;perspective:1200px;margin:4px auto 25px;filter:drop-shadow(0 18px 28px #0009)}
+.frame{position:absolute;inset:0;background:linear-gradient(90deg,#9b7453,#e3c9a3 9%,#77513c 15%,#d7b98d 50%,#79543d 86%,#e4cba4 93%,#8b6248);border:5px solid #d8bd91;border-radius:5px;padding:13px;box-shadow:inset 0 0 0 2px #513628}
+.door{height:100%;width:100%;position:relative;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.5s cubic-bezier(.2,.75,.2,1);background:repeating-linear-gradient(90deg,#5b2d20 0 5px,#713a28 6px 11px,#51281e 12px 15px);border:5px solid #3e211b;box-shadow:inset 0 0 0 3px #a8794d,inset 0 0 28px #160907}
+.door:before{content:'';position:absolute;inset:16px;border:2px solid #bd9362;box-shadow:inset 0 0 0 5px #51291f,inset 0 0 0 7px #b78a5c}
+.door:after{content:'';position:absolute;left:50%;top:18px;bottom:18px;border-left:2px solid #bd9362;opacity:.7}
+.knob{position:absolute;right:17%;top:52%;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff0bb,#bd8a3f 45%,#51321e 80%);box-shadow:0 0 10px #f6d28a88;z-index:2}
+.heart{position:absolute;top:48%;left:50%;transform:translate(-50%,-50%);font-size:20px;color:#e8c79b;text-shadow:0 0 14px #e7b7a4}
+.door-shadow{position:absolute;inset:0;background:radial-gradient(ellipse,#f5d6a422,transparent 65%);pointer-events:none}
+.door-wrap.open .door{transform:rotateY(-105deg)}
+.floor{width:min(88vw,380px);height:28px;background:radial-gradient(ellipse,#c99e6c55,transparent 70%);margin-top:-15px}
+button{border:1px solid #d8b78b;background:linear-gradient(135deg,#d7b58a,#9b6b56);color:#24151a;padding:14px 25px;border-radius:999px;font:600 13px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 25px #0005;transition:transform .2s}
+button:active{transform:scale(.97)}.hint{font:12px Arial,sans-serif;color:#c9b2ae;margin-top:14px}.inside{display:none;max-width:360px;margin-top:20px;animation:fade .8s ease}.inside.show{display:block}.inside h2{font-size:27px;font-weight:400;color:#f6dfc9;margin:0 0 10px}.inside p{font-size:16px;line-height:1.7;color:#ead8d0;margin:0}.signature{margin-top:13px;color:#e6bd9e;font-style:italic}@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(min-height:800px){.scene{padding-top:48px;padding-bottom:48px}}
+</style></head>
+<body><main class="scene"><div class="stars"></div>
+<div class="kicker">Un lieu rien qu'à nous</div><h1>Mado <span style="color:#d7a58f">&</span> Patrice</h1>
+<p class="subtitle">Chaque belle histoire mérite sa porte.</p>
+<div class="door-wrap" id="doorWrap" aria-label="Porte en bois"><div class="frame"><div class="door" id="door"><span class="knob"></span><span class="heart">✦</span></div></div><div class="door-shadow"></div></div><div class="floor"></div>
+<button id="openBtn" type="button">Ouvrir notre histoire</button><p class="hint" id="hint">Appuie sur le bouton pour découvrir la suite</p>
+<section class="inside" id="inside"><h2>Bienvenue dans notre univers ❤️</h2><p>Ce petit musée rassemble des images, des instants et des mots qui racontent notre histoire. La plus belle partie reste encore à écrire.</p><div class="signature">— Patrice</div></section>
+</main><script>
+const btn=document.getElementById('openBtn'),wrap=document.getElementById('doorWrap'),inside=document.getElementById('inside'),hint=document.getElementById('hint');
+btn.addEventListener('click',()=>{const opened=wrap.classList.toggle('open');inside.classList.toggle('show',opened);btn.textContent=opened?'Refermer la porte':'Ouvrir notre histoire';hint.textContent=opened?'La suite de notre histoire se trouve à l’intérieur.':'Appuie sur le bouton pour découvrir la suite';});
+</script></body></html>
